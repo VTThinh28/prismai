@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kho mẫu chụp đèn PrismAI</title>
-<meta name="description" content="Sáu mẫu chụp đèn giấy hình lăng trụ in trên giấy A4 đúng tỉ lệ, kèm số liệu chu vi đáy, diện tích xung quanh, thể tích và công cụ kiểm tra diện tích khoét.">
+<meta name="description" content="Mười mẫu chụp đèn giấy hình lăng trụ in trên giấy A4 đúng tỉ lệ, kèm số liệu chu vi đáy, diện tích xung quanh, thể tích, công cụ kiểm tra diện tích khoét và góc thuật ngữ tiếng Anh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
 <style>
 /* Bố cục: một bàn cắt giấy. Nền màu giấy, thẻ mẫu viền nét liền (đường cắt), vạch chia trong thẻ nét đứt (đường gấp),
-   giống quy ước trên chính các tờ mẫu. Phần đầu trang tối như góc học tập ban đêm của trang đèn ảo PrismAI. */
+   giống quy ước trên chính các tờ mẫu. Phần đầu trang tối như góc học tập ban đêm, nơi chiếc đèn giấy được bật lên. */
 :root {
   --paper: #f5f1e8;
   --sheet: #ffffff;
@@ -140,11 +140,21 @@ dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
 .safe { margin-top: 18px; padding: 14px 16px; border: 1.5px solid var(--err); border-radius: var(--r); background: var(--err-bg); font-size: 15px; }
 .safe b { color: var(--err); }
 
-.next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
-.next a { display: block; text-decoration: none; background: var(--sheet); border: 1.5px solid var(--line); border-radius: var(--r); padding: 18px; }
-.next a:hover { background: #fffaf0; }
-.next b { font-family: var(--font-display); font-size: 17px; display: block; }
-.next span { color: var(--muted); font-size: 14.5px; }
+.more { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-top: 22px; }
+.more a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; background: var(--sheet); border: 1.5px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
+.more a:hover { background: #fffaf0; }
+.more b { font-family: var(--font-display); font-size: 17px; }
+.more em { font-style: normal; font-weight: 500; }
+.more small { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.more span { font-size: 14.5px; color: var(--muted); }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; margin-top: 22px; }
+.words button, .says button { font: inherit; text-align: left; cursor: pointer; background: var(--sheet); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; display: grid; gap: 2px; min-width: 0; }
+.words button:hover, .says button:hover { background: #fffaf0; }
+.words b, .says b { font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+.words span, .says span { font-size: 14px; color: var(--muted); }
+.h3 { font-size: 18px; margin-top: 26px; }
+.says { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 10px; margin-top: 12px; }
+.card h3 i { font-style: normal; color: var(--lamp-deep); font-weight: 600; }
 
 footer { padding-block: 26px 40px; font-size: 14px; color: var(--night-muted); }
 footer p + p { margin-top: 6px; }
@@ -157,7 +167,7 @@ footer a { color: var(--night-ink); }
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; gap: 22px; padding-block: 16px 32px; }
   .steps { grid-template-columns: 1fr; }
-  .calc, .gallery, .next { grid-template-columns: 1fr; }
+  .calc, .gallery { grid-template-columns: 1fr; }
   .gallery img { height: 220px; }
   section { padding-block: 30px; }
 }
@@ -168,14 +178,15 @@ footer a { color: var(--night-ink); }
 
 <div class="night">
   <header class="wrap top">
-    <a class="brand" href="../" aria-label="Về trang đèn ảo PrismAI">
+    <a class="brand" href="#" aria-label="PrismAI, Kho mẫu chụp đèn">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 9.5v13L16 29 5 22.5v-13z" fill="none" stroke="#ffb341" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 3v26M5 9.5l11 6.5 11-6.5" fill="none" stroke="#ffb341" stroke-width="1.2" stroke-dasharray="2.5 2.2"/></svg>
       <span>PrismAI<small>Kho mẫu chụp đèn</small></span>
     </a>
     <nav aria-label="Liên kết nhanh">
       <a href="#mau">Các mẫu</a>
       <a href="#khoet">Kiểm tra diện tích khoét</a>
-      <a href="../">Đèn ảo PrismAI</a>
+      <a href="#them">Mẫu từ polyhedra.net</a>
+      <a href="#english">Góc tiếng Anh</a>
     </nav>
   </header>
 
@@ -215,14 +226,14 @@ footer a { color: var(--night-ink); }
   <section id="mau">
     <div class="wrap">
       <p class="kicker">Kho mẫu</p>
-      <h2>Sáu mẫu chụp đèn in trên giấy A4</h2>
-      <p class="sub">Bốn mẫu đầu là hình lăng trụ đứng tam giác và hình hộp chữ nhật trong chương trình Toán 7. Hai mẫu sau dành cho nhóm muốn thử sức thêm.</p>
+      <h2>Mười mẫu chụp đèn in trên giấy A4</h2>
+      <p class="sub">Sáu mẫu đầu là hình lăng trụ đứng tam giác, hình hộp chữ nhật và hình lăng trụ đứng tứ giác trong chương trình Toán 7. Bốn mẫu sau dành cho nhóm muốn thử sức thêm. Dưới tên mỗi mẫu có tên tiếng Anh của hình.</p>
       <div class="filter" role="group" aria-label="Lọc mẫu">
-        <button type="button" data-f="all" aria-pressed="true">Tất cả (6)</button>
-        <button type="button" data-f="co-ban" aria-pressed="false">Trong bài học Toán 7 (4)</button>
-        <button type="button" data-f="mo-rong" aria-pressed="false">Mở rộng (2)</button>
+        <button type="button" data-f="all" aria-pressed="true">Tất cả (10)</button>
+        <button type="button" data-f="co-ban" aria-pressed="false">Trong bài học Toán 7 (6)</button>
+        <button type="button" data-f="mo-rong" aria-pressed="false">Mở rộng (4)</button>
       </div>
-      <p class="all-dl">Cần in cho cả lớp? <a href="pdf/bo-6-mau-hoa-tiet.pdf" download>Tải cả bộ có họa tiết (PDF, 6 trang)</a> · <a href="pdf/bo-6-mau-tron.pdf" download>Tải cả bộ trơn (PDF, 6 trang)</a></p>
+      <p class="all-dl">Cần in cho cả lớp? <a href="pdf/bo-10-mau-hoa-tiet.pdf" download>Tải cả bộ có họa tiết (PDF, 10 trang)</a> · <a href="pdf/bo-10-mau-tron.pdf" download>Tải cả bộ trơn (PDF, 10 trang)</a></p>
       <div class="grid" id="grid"></div>
     </div>
   </section>
@@ -243,7 +254,11 @@ footer a { color: var(--night-ink); }
             <div class="field"><label for="h">Chiều cao h (cm)</label><input id="h" inputmode="decimal" value="9"></div>
           </div>
           <div class="field"><label for="k">Tổng diện tích các hình khoét (cm²)</label><input id="k" inputmode="decimal" value="32"></div>
-          <p class="formula">Diện tích xung quanh của hình lăng trụ đứng: S<sub>xq</sub> = C · h. Bạn có thể gõ dấu phẩy hoặc dấu chấm cho số thập phân.</p>
+          <div class="row2">
+            <div class="field"><label for="tu">Khách hàng cần từ (%)</label><input id="tu" inputmode="decimal" placeholder="ví dụ 15"></div>
+            <div class="field"><label for="den">đến (%)</label><input id="den" inputmode="decimal" placeholder="ví dụ 20"></div>
+          </div>
+          <p class="formula">Diện tích xung quanh của hình lăng trụ đứng: S<sub>xq</sub> = C · h. Tiếng Anh: lateral area = perimeter of the base × height. Bạn có thể gõ dấu phẩy hoặc dấu chấm cho số thập phân. Hai ô “Khách hàng cần” có thể để trống.</p>
         </form>
         <div class="panel out" aria-live="polite">
           <div class="big" id="pct">17,8%</div>
@@ -255,8 +270,33 @@ footer a { color: var(--night-ink); }
             <div>Còn khoét thêm được: <b id="con">13 cm²</b></div>
           </div>
           <div class="verdict ok" id="kl">Đạt tiêu chí về diện tích khoét.</div>
+          <div class="verdict" id="kh" hidden></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="them">
+    <div class="wrap">
+      <p class="kicker">Mẫu mở rộng</p>
+      <h2>Thêm dáng chụp từ polyhedra.net</h2>
+      <p class="sub">polyhedra.net là trang tiếng Anh có hình khai triển của rất nhiều hình khối. Bấm vào tên hình để mở trang mẫu và tải tệp PDF. Lưới ở đó là hình khối kín: khi làm chụp đèn, bỏ một mặt đáy làm miệng chụp và đo miệng bằng dưỡng tròn 4 cm trước khi cắt.</p>
+      <div class="more" id="more"></div>
+      <p class="note">Số đo trong các ghi chú là số đo khi in tệp của polyhedra.net trên giấy A4 ở tỉ lệ 100%. Mẫu nào chưa có ghi chú về kích thước thì cần đo lại trên bản in.</p>
+    </div>
+  </section>
+
+  <section id="english">
+    <div class="wrap">
+      <p class="kicker">English corner</p>
+      <h2>Góc tiếng Anh: gọi tên hình và số đo</h2>
+      <p class="sub">Bấm vào một từ hoặc một câu để nghe đọc. Dùng các câu mẫu để giới thiệu chụp đèn của nhóm bằng tiếng Anh.</p>
+      <div class="words" id="words"></div>
+      <h3 class="h3">Công thức · Formulas</h3>
+      <div class="says" id="formulas"></div>
+      <h3 class="h3">Câu mẫu · Useful sentences</h3>
+      <div class="says" id="says"></div>
+      <p class="note" id="novoice" hidden>Trình duyệt này không đọc được thành tiếng. Hãy mở trang bằng Chrome, Edge hoặc Safari để nghe phát âm.</p>
     </div>
   </section>
 
@@ -278,39 +318,37 @@ footer a { color: var(--night-ink); }
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <p class="kicker">Đi tiếp</p>
-      <h2>Thử ánh sáng và tìm thêm ý tưởng</h2>
-      <div class="next">
-        <a href="../"><b>Mở đèn ảo PrismAI</b><span>Điều khiển màu và độ sáng của đèn bằng bàn tay và giọng nói ngay trên trình duyệt để chọn kịch bản ánh sáng cho chụp đèn của nhóm.</span></a>
-        <a href="https://www.polyhedra.net/en/" target="_blank" rel="noopener"><b>Xem thêm hình khai triển ở polyhedra.net</b><span>Trang tham khảo có hình khai triển của rất nhiều hình lăng trụ và khối đa diện khác. Mẫu 6 của kho dựa trên dạng khối mười hai mặt đều.</span></a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <div class="night">
   <footer class="wrap">
     <div class="ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p>Kho mẫu chụp đèn PrismAI. Học liệu của chủ đề STEM “PrismAI: đèn lăng trụ thông minh điều khiển bằng bàn tay và giọng nói”, môn Toán lớp 7.</p>
-    <p>Hình khai triển trong kho được vẽ lại theo số đo riêng của bài học. Tham khảo cách trình bày hình khai triển từ <a href="https://www.polyhedra.net/en/" target="_blank" rel="noopener">polyhedra.net</a>.</p>
+    <p>Kho mẫu chụp đèn PrismAI. Học liệu của chủ đề STEM “PrismAI: đèn giấy hình lăng trụ và kho mẫu chụp đèn trực tuyến”, môn Toán lớp 7.</p>
+    <p>Mười hình khai triển trong kho được vẽ lại theo số đo riêng của bài học. Các mẫu mở rộng dẫn tới <a href="https://www.polyhedra.net/en/" target="_blank" rel="noopener">polyhedra.net</a>, tệp mẫu thuộc về trang đó.</p>
   </footer>
 </div>
 
 <script>
 const MAU = [
-  { ma: 'mau-1', nhom: 'co-ban', ten: 'Mẫu 1', loai: 'Hình lăng trụ đứng tam giác', day: 'Tam giác đều cạnh 8 cm', cao: 8, c: 24, sd: '≈ 27,6 cm²', sxq: 192, v: '≈ 220,8 cm³', mieng: '≈ 4,6 cm',
+  { ma: 'mau-1', nhom: 'co-ban', ten: 'Mẫu 1', loai: 'Hình lăng trụ đứng tam giác', en: 'Triangular prism', day: 'Tam giác đều cạnh 8 cm', cao: 8, c: 24, sd: '≈ 27,6 cm²', sxq: 192, v: '≈ 220,8 cm³', mieng: '≈ 4,6 cm',
     khoet: '3 hình thoi có hai đường chéo 4 cm và 6 cm', sk: 36 },
-  { ma: 'mau-2', nhom: 'co-ban', ten: 'Mẫu 2', loai: 'Hình lăng trụ đứng tam giác', day: 'Tam giác vuông cân, cạnh góc vuông 7,5 cm, cạnh huyền ≈ 10,6 cm', cao: 8, c: 25.6, sd: '28,125 cm²', sxq: 204.8, v: '225 cm³', mieng: '≈ 4,4 cm',
+  { ma: 'mau-2', nhom: 'co-ban', ten: 'Mẫu 2', loai: 'Hình lăng trụ đứng tam giác', en: 'Triangular prism', day: 'Tam giác vuông cân, cạnh góc vuông 7,5 cm, cạnh huyền ≈ 10,6 cm', cao: 8, c: 25.6, sd: '28,125 cm²', sxq: 204.8, v: '225 cm³', mieng: '≈ 4,4 cm',
     khoet: '4 hình vuông cạnh 3 cm', sk: 36 },
-  { ma: 'mau-3', nhom: 'co-ban', ten: 'Mẫu 3', loai: 'Hình hộp chữ nhật', day: 'Hình chữ nhật 4,5 cm × 6 cm', cao: 9, c: 21, sd: '27 cm²', sxq: 189, v: '243 cm³', mieng: '4,5 cm',
+  { ma: 'mau-3', nhom: 'co-ban', ten: 'Mẫu 3', loai: 'Hình hộp chữ nhật', en: 'Rectangular prism', day: 'Hình chữ nhật 4,5 cm × 6 cm', cao: 9, c: 21, sd: '27 cm²', sxq: 189, v: '243 cm³', mieng: '4,5 cm',
     khoet: '4 hình chữ nhật 1,5 cm × 3 cm và 4 hình thoi có hai đường chéo 4 cm và 3 cm', sk: 42 },
-  { ma: 'mau-4', nhom: 'co-ban', ten: 'Mẫu 4', loai: 'Hình hộp chữ nhật có đáy vuông', day: 'Hình vuông cạnh 5 cm', cao: 9, c: 20, sd: '25 cm²', sxq: 180, v: '225 cm³', mieng: '5 cm',
+  { ma: 'mau-4', nhom: 'co-ban', ten: 'Mẫu 4', loai: 'Hình hộp chữ nhật có đáy vuông', en: 'Rectangular prism', day: 'Hình vuông cạnh 5 cm', cao: 9, c: 20, sd: '25 cm²', sxq: 180, v: '225 cm³', mieng: '5 cm',
     khoet: '8 hình vuông cạnh 2 cm', sk: 32 },
-  { ma: 'mau-5', nhom: 'mo-rong', ten: 'Mẫu 5', loai: 'Hình lăng trụ đứng lục giác', day: 'Lục giác đều cạnh 3 cm', cao: 9, c: 18, sd: '≈ 23,4 cm²', sxq: 162, v: '≈ 210,4 cm³', mieng: '≈ 5,2 cm',
+  { ma: 'mau-5', nhom: 'co-ban', ten: 'Mẫu 5', loai: 'Hình lăng trụ đứng tứ giác, đáy hình thang vuông', en: 'Trapezoidal prism', day: 'Hình thang vuông: hai đáy 4 cm và 10 cm, chiều cao 4,5 cm, cạnh xiên 7,5 cm', cao: 8, c: 26, sd: '31,5 cm²', sxq: 208, v: '252 cm³', mieng: '4,5 cm',
+    khoet: '5 hình tam giác cân có đáy 3 cm, chiều cao 4 cm', sk: 30 },
+  { ma: 'mau-6', nhom: 'co-ban', ten: 'Mẫu 6', loai: 'Hình lăng trụ đứng tứ giác, đáy hình thoi', en: 'Rhombic prism', day: 'Hình thoi cạnh 5 cm, hai đường chéo 6 cm và 8 cm', cao: 9, c: 20, sd: '24 cm²', sxq: 180, v: '216 cm³', mieng: '4,8 cm',
+    khoet: '4 hình thoi có hai đường chéo 3 cm và 4 cm, 4 hình vuông cạnh 2 cm', sk: 40 },
+  { ma: 'mau-7', nhom: 'mo-rong', ten: 'Mẫu 7', loai: 'Hình lăng trụ đứng ngũ giác', en: 'Pentagonal prism', day: 'Ngũ giác đều cạnh 3,5 cm', cao: 9, c: 17.5, sd: '≈ 21,1 cm²', sxq: 157.5, v: '≈ 189,7 cm³', mieng: '≈ 4,8 cm',
+    khoet: '10 hình tam giác cân có đáy 2 cm, chiều cao 2,5 cm', sk: 25 },
+  { ma: 'mau-8', nhom: 'mo-rong', ten: 'Mẫu 8', loai: 'Hình lăng trụ đứng lục giác', en: 'Hexagonal prism', day: 'Lục giác đều cạnh 3 cm', cao: 9, c: 18, sd: '≈ 23,4 cm²', sxq: 162, v: '≈ 210,4 cm³', mieng: '≈ 5,2 cm',
     khoet: '6 hình thoi có hai đường chéo 2 cm và 5 cm', sk: 30 },
-  { ma: 'mau-6', nhom: 'mo-rong', ten: 'Mẫu 6', loai: 'Khối mười hai mặt đều', day: '11 mặt ngũ giác đều cạnh 3 cm, bỏ 1 mặt làm miệng chụp', cao: null, mieng: '≈ 4,1 cm',
+  { ma: 'mau-9', nhom: 'mo-rong', ten: 'Mẫu 9', loai: 'Hình lăng trụ đứng bát giác', en: 'Octagonal prism', day: 'Bát giác đều cạnh 2,5 cm', cao: 9, c: 20, sd: '≈ 30,2 cm²', sxq: 180, v: '≈ 271,6 cm³', mieng: '≈ 6 cm',
+    khoet: '8 hình chữ nhật 1 cm × 4 cm', sk: 32 },
+  { ma: 'mau-10', nhom: 'mo-rong', ten: 'Mẫu 10', loai: 'Khối mười hai mặt đều', en: 'Dodecahedron', day: '11 mặt ngũ giác đều cạnh 3 cm, bỏ 1 mặt làm miệng chụp', cao: null, mieng: '≈ 4,1 cm',
     khoet: '6 hình ngôi sao và 5 hình ngũ giác đều nhỏ', sk: 17.9, tong: 170.3 },
 ];
 const so = (x, n = 1) => (Math.round(x * 10 ** n) / 10 ** n).toLocaleString('vi-VN', { maximumFractionDigits: n });
@@ -321,9 +359,9 @@ grid.innerHTML = MAU.map(m => {
   const rows = m.cao
     ? `<dt>Đáy</dt><dd>${m.day}</dd>
        <dt>Chiều cao</dt><dd>${so(m.cao)} cm</dd>
-       <dt>Chu vi đáy</dt><dd>${Number.isInteger(m.c) ? '' : '≈ '}${so(m.c)} cm</dd>
+       <dt>Chu vi đáy</dt><dd>${m.ma === 'mau-2' ? '≈ ' : ''}${so(m.c)} cm</dd>
        <dt>Diện tích đáy</dt><dd>${m.sd}</dd>
-       <dt>Diện tích xung quanh</dt><dd>${Number.isInteger(m.sxq) ? '' : '≈ '}${so(m.sxq)} cm²</dd>
+       <dt>Diện tích xung quanh</dt><dd>${m.ma === 'mau-2' ? '≈ ' : ''}${so(m.sxq)} cm²</dd>
        <dt>Thể tích</dt><dd>${m.v}</dd>
        <dt>Dưỡng tròn lọt miệng</dt><dd>${m.mieng}</dd>`
     : `<dt>Các mặt</dt><dd>${m.day}</dd>
@@ -336,9 +374,9 @@ grid.innerHTML = MAU.map(m => {
     <div class="pic"><img src="img/${m.ma}.png" loading="lazy" alt="Hình khai triển ${m.ten.toLowerCase()}: ${m.loai.toLowerCase()}, có mép dán và họa tiết khoét."></div>
     <div class="body">
       <span class="tag${m.nhom === 'mo-rong' ? ' plus' : ''}">${m.nhom === 'mo-rong' ? 'Mở rộng' : 'Toán 7'}</span>
-      <h3>${m.ten}<span>${m.loai}</span></h3>
+      <h3>${m.ten}<span>${m.loai} · <i lang="en">${m.en}</i></span></h3>
       <dl>${rows}</dl>
-      <p class="cut"><b>Họa tiết gợi ý:</b> ${m.khoet}. Tổng diện tích khoét ${m.sk === 17.9 ? '≈ ' : ''}${so(m.sk)} cm², bằng khoảng ${pct}% ${m.cao ? 'diện tích xung quanh' : 'diện tích các mặt'}${lim}.</p>
+      <p class="cut"><b>Họa tiết gợi ý:</b> ${m.khoet}. Tổng diện tích khoét ${m.cao ? '' : '≈ '}${so(m.sk)} cm², bằng khoảng ${pct}% ${m.cao ? 'diện tích xung quanh' : 'diện tích các mặt'}${lim}.</p>
       <div class="dl">
         <a class="btn main" href="pdf/${m.ma}-hoa-tiet.pdf" download>${ICON}Tải mẫu có họa tiết (PDF)</a>
         <a class="btn line" href="pdf/${m.ma}-tron.pdf" download>${ICON}Tải mẫu trơn (PDF)</a>
@@ -366,7 +404,7 @@ function tinh() {
   if (!(c > 0) || !(h > 0) || !(k >= 0)) {
     $('pct').textContent = '…'; $('sxq').textContent = '…'; $('max').textContent = '…'; $('con').textContent = '…';
     bar.firstElementChild.style.width = '0'; bar.classList.remove('over');
-    kl.className = 'verdict'; kl.textContent = 'Nhập đủ ba số đo để kiểm tra.'; return;
+    kl.className = 'verdict'; kl.textContent = 'Nhập đủ ba số đo để kiểm tra.'; $('kh').hidden = true; return;
   }
   const sxq = c * h, max = sxq / 4, p = k / sxq * 100;
   $('pct').textContent = so(p) + '%';
@@ -378,16 +416,77 @@ function tinh() {
   bar.classList.toggle('over', over);
   kl.className = 'verdict ' + (over ? 'err' : 'ok');
   kl.textContent = over ? `Vượt giới hạn. Cần bớt ít nhất ${so(k - max, 2)} cm² diện tích khoét.` : 'Đạt tiêu chí về diện tích khoét.';
+  const tu = doc($('tu').value), den = doc($('den').value), kh = $('kh');
+  if (!(tu >= 0) || !(den > 0) || tu > den) { kh.hidden = true; return; }
+  kh.hidden = false;
+  const lo = sxq * tu / 100, hi = sxq * den / 100;
+  if (k < lo - 1e-9) { kh.className = 'verdict err'; kh.textContent = `Chưa tới mức khách hàng cần (${so(tu)}% đến ${so(den)}%). Khoét thêm ít nhất ${so(lo - k, 2)} cm².`; }
+  else if (k > hi + 1e-9) { kh.className = 'verdict err'; kh.textContent = `Vượt mức khách hàng cần (${so(tu)}% đến ${so(den)}%). Bớt ít nhất ${so(k - hi, 2)} cm².`; }
+  else { kh.className = 'verdict ok'; kh.textContent = `Đúng mức khách hàng cần: từ ${so(lo, 2)} cm² đến ${so(hi, 2)} cm².`; }
 }
 chon.addEventListener('change', () => {
   const m = PR[+chon.value];
   if (m) { $('c').value = so(m.c); $('h').value = so(m.cao); $('k').value = so(m.sk); }
   tinh();
 });
-['c', 'h', 'k'].forEach(id => $(id).addEventListener('input', () => { tinh(); }));
+['c', 'h', 'k', 'tu', 'den'].forEach(id => $(id).addEventListener('input', () => { tinh(); }));
 ['c', 'h'].forEach(id => $(id).addEventListener('input', () => { chon.value = '-1'; }));
 $('f').addEventListener('submit', e => e.preventDefault());
 tinh();
+
+// Mẫu mở rộng trên polyhedra.net: tên tiếng Anh giữ nguyên như trên trang đó
+const P = 'https://www.polyhedra.net/en/model.php?name-en=';
+const THEM = [
+  ['triangular-prism', 'Triangular prism', 'Hình lăng trụ đứng tam giác', '5 mặt · 9 cạnh · 6 đỉnh', 'Bản in A4 có đáy cạnh 6 cm, miệng chỉ lọt hình tròn khoảng 3,5 cm, chưa vừa đèn nến. Hãy dùng Mẫu 1, Mẫu 2 của kho.'],
+  ['rectangular-prism', 'Rectangular prism', 'Hình hộp chữ nhật', '6 mặt · 12 cạnh · 8 đỉnh', 'Trang 2 của tệp có đáy 5,2 cm × 5,2 cm, cao 7 cm, vừa đèn nến. Hai trang còn lại hẹp hơn 4 cm.'],
+  ['cube', 'Cube', 'Hình lập phương', '6 mặt · 12 cạnh · 8 đỉnh', 'Hình hộp chữ nhật có ba kích thước bằng nhau.'],
+  ['trapezoidal-prism', 'Trapezoidal prism', 'Hình lăng trụ đứng tứ giác, đáy hình thang', '6 mặt · 12 cạnh · 8 đỉnh', 'Cùng dạng với Mẫu 5 của kho.'],
+  ['pentagonal-prism', 'Pentagonal prism', 'Hình lăng trụ đứng ngũ giác', '7 mặt · 15 cạnh · 10 đỉnh', 'Miệng lọt hình tròn khoảng 5,7 cm. Chụp thấp, chỉ cao khoảng 4,1 cm.'],
+  ['hexagonal-prism', 'Hexagonal prism', 'Hình lăng trụ đứng lục giác', '8 mặt · 18 cạnh · 12 đỉnh', 'Miệng lọt hình tròn khoảng 6,1 cm. Chụp thấp, cao khoảng 3,6 cm.'],
+  ['octagonal-prism', 'Octagonal prism', 'Hình lăng trụ đứng bát giác', '10 mặt · 24 cạnh · 16 đỉnh', 'Miệng lọt hình tròn khoảng 8,6 cm, hợp với chụp thấp, tỏa sáng rộng.'],
+  ['twisted-rectangular-prism', 'Twisted rectangular prism', 'Lăng trụ tứ giác xoắn', '', 'Hai đáy lệch nhau một góc nên chụp có dáng xoắn.'],
+  ['twisted-hexagonal-prisms', 'Twisted hexagonal prisms', 'Lăng trụ lục giác xoắn', '', 'Dáng xoắn giống chiếc chụp trong ảnh ở đầu trang.'],
+  ['hexagonal-antiprism', 'Hexagonal antiprism', 'Phản lăng trụ lục giác', '14 mặt · 24 cạnh · 12 đỉnh', 'Hai đáy lục giác lệch nhau, mặt bên là 12 hình tam giác.'],
+  ['truncated-square-pyramid', 'Truncated square pyramid', 'Hình chóp cụt đáy vuông', '6 mặt · 12 cạnh · 8 đỉnh', 'Dáng chụp đèn bàn quen thuộc: miệng dưới rộng, phía trên hẹp.'],
+  ['dodecahedron', 'Dodecahedron', 'Khối mười hai mặt đều', '12 mặt · 30 cạnh · 20 đỉnh', 'Cùng dạng với Mẫu 10 của kho.'],
+];
+$('more').innerHTML = THEM.map(t => `<a href="${P}${t[0]}" target="_blank" rel="noopener"><b lang="en">${t[1]}</b><em>${t[2]}</em>${t[3] ? `<small>${t[3]}</small>` : ''}<span>${t[4]}</span></a>`).join('');
+
+// Góc tiếng Anh: bấm để nghe đọc
+const TU = [
+  ['net', 'hình khai triển'], ['prism', 'hình lăng trụ'], ['triangular prism', 'hình lăng trụ đứng tam giác'], ['rectangular prism', 'hình hộp chữ nhật'],
+  ['cube', 'hình lập phương'], ['base', 'mặt đáy'], ['lateral face', 'mặt bên'], ['edge', 'cạnh'], ['vertex', 'đỉnh (số nhiều: vertices)'], ['height', 'chiều cao'],
+  ['perimeter', 'chu vi'], ['area', 'diện tích'], ['lateral area', 'diện tích xung quanh'], ['volume', 'thể tích'], ['percent', 'phần trăm'],
+  ['triangle', 'hình tam giác'], ['rectangle', 'hình chữ nhật'], ['square', 'hình vuông'], ['rhombus', 'hình thoi'], ['trapezoid', 'hình thang'],
+  ['lampshade', 'chụp đèn'], ['cut', 'cắt'], ['fold', 'gấp'], ['glue', 'dán'],
+];
+const CT = [
+  ['Lateral area = perimeter of the base × height', 'Diện tích xung quanh = chu vi đáy × chiều cao', 'Lateral area equals perimeter of the base times height.'],
+  ['Volume = area of the base × height', 'Thể tích = diện tích đáy × chiều cao', 'Volume equals area of the base times height.'],
+];
+const CAU = [
+  ['Our lampshade is a triangular prism.', 'Chụp đèn của nhóm em là hình lăng trụ đứng tam giác.'],
+  ['The perimeter of the base is 24 centimetres.', 'Chu vi đáy là 24 cm.'],
+  ['The height is 8 centimetres.', 'Chiều cao là 8 cm.'],
+  ['The lateral area is 192 square centimetres.', 'Diện tích xung quanh là 192 cm².'],
+  ['We cut out 18 percent of the lateral area.', 'Nhóm em khoét 18% diện tích xung quanh.'],
+  ['Cut along the solid lines. Fold along the dashed lines. Glue the tabs.', 'Cắt theo nét liền. Gấp theo nét đứt. Dán các mép dán.'],
+];
+const nut = (en, vi, doc) => `<button type="button" data-say="${doc || en}"><b lang="en">${en}</b><span>${vi}</span></button>`;
+$('words').innerHTML = TU.map(t => nut(t[0], t[1])).join('');
+$('formulas').innerHTML = CT.map(t => nut(t[0], t[1], t[2])).join('');
+$('says').innerHTML = CAU.map(t => nut(t[0], t[1])).join('');
+const coGiong = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+$('novoice').hidden = coGiong;
+$('english').addEventListener('click', e => {
+  const b = e.target.closest('button[data-say]');
+  if (!b || !coGiong) return;
+  try {
+    const u = new SpeechSynthesisUtterance(b.dataset.say);
+    u.lang = 'en-US'; u.rate = 0.85;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (err) { $('novoice').hidden = false; }
+});
 </script>
 </body>
 </html>
