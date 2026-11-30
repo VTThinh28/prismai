@@ -438,6 +438,12 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .setup-link { grid-column: 1 / -1; }
+/* Đế sáng: cả màn hình phát màu của đèn để đặt chụp giấy lên trên. */
+.pad-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pad-row p { margin: 0; color: var(--muted); font-size: 0.85rem; flex: 1 1 220px; }
+#pad { position: fixed; inset: 0; z-index: 60; background: #000; display: flex; flex-direction: column; justify-content: flex-end; }
+#pad .pad-ring { position: absolute; left: 50%; top: 44%; width: min(46vmin, 300px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 2px dashed rgb(0 0 0 / 0.4); border-radius: 50%; display: grid; place-items: center; text-align: center; padding: 16px; color: rgb(0 0 0 / 0.55); font-size: 0.9rem; font-weight: 600; }
+#pad .pad-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgb(0 0 0 / 0.72); color: #d7dbea; font-size: 0.9rem; }
 .setup-link a { color: rgb(var(--lamp)); }
 </style>
 </head>
@@ -482,6 +488,10 @@ input[type="range"]::-moz-range-thumb {
           <button type="button" data-n="8" aria-pressed="false">Lăng trụ bát giác</button>
         </div>
         <p class="facts" id="facts"></p>
+        <div class="pad-row">
+          <button id="btnPad" class="btn" type="button">Bật đế sáng</button>
+          <p>Cả màn hình phát màu của đèn. Đặt điện thoại hoặc máy tính bảng nằm ngửa rồi úp chụp giấy lên màn hình.</p>
+        </div>
       </div>
     </section>
 
@@ -622,6 +632,14 @@ input[type="range"]::-moz-range-thumb {
   </footer>
 </div>
 
+<div id="pad" hidden>
+  <div class="pad-ring" aria-hidden="true">Đặt chụp đèn lên đây</div>
+  <div class="pad-bar">
+    <span id="padState" role="status" aria-live="polite"></span>
+    <button id="padOff" class="btn" type="button">Thoát đế sáng</button>
+  </div>
+</div>
+
 <script>
 (() => {
   'use strict';
@@ -655,6 +673,8 @@ input[type="range"]::-moz-range-thumb {
   const perLed = (n) => Math.min(255, Math.floor(BUDGET / n));
   let shape = 6;
   let flashUntil = 0;
+  const pad = $('#pad');
+  let padOn = false;
 
   // ===== Tiện ích =====
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -955,6 +975,7 @@ input[type="range"]::-moz-range-thumb {
     $('#bigState').textContent = on
       ? (state.effect === 1 ? 'Đang sáng, hiệu ứng cầu vồng' : 'Đang sáng, màu ' + colorName(state.color) + (state.effect ? ', ' + EFFECTS[state.effect] : ''))
       : 'Đèn đang tắt';
+    $('#padState').textContent = $('#bigLevel').textContent + ' · ' + $('#bigState').textContent;
   }
   function renderLeds() {
     const n = state.leds;
@@ -1031,6 +1052,7 @@ input[type="range"]::-moz-range-thumb {
     const hue0 = (t / 16) % 360;
     const faceRGB = (i) => (state.effect === 1 ? hsl((hue0 + (i * 360) / shape) % 360, 1, 0.56) : state.color);
     const avg = state.effect === 1 ? hsl(hue0, 1, 0.56) : state.color;
+    if (padOn) pad.style.background = 'rgb(' + avg.map((v) => Math.round(v * Math.pow(glow, 0.7))).join(',') + ')';
     const paper = [43, 47, 62];
 
     // Hình học: lăng trụ đứng n cạnh, bán kính đáy R = 1
@@ -1191,6 +1213,20 @@ input[type="range"]::-moz-range-thumb {
       faces.forEach(({ i, j }) => { const B0 = S(bot[i]), B1 = S(bot[j]); ctx.beginPath(); ctx.moveTo(...B0); ctx.lineTo(...B1); ctx.stroke(); });
       ctx.restore();
     }
+  }
+  // ===== Đế sáng: màn hình làm nguồn sáng cho chụp giấy =====
+  function setPad(on) {
+    padOn = on;
+    pad.hidden = !on;
+    $('#btnPad').setAttribute('aria-pressed', String(on));
+    const root = document.documentElement;
+    try {
+      if (on && root.requestFullscreen && !document.fullscreenElement) root.requestFullscreen().catch(() => {});
+      if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    } catch (e) { /* không toàn màn hình được thì vẫn dùng bình thường */ }
+    keepAwake(on || timer.phase !== 'idle');
+    if (on) { $('#padOff').focus(); log('Bật đế sáng: đặt chụp giấy lên màn hình', 'Trang'); }
+    render();
   }
   function frame(t) {
     drawLamp(t);
@@ -1537,6 +1573,9 @@ input[type="range"]::-moz-range-thumb {
     ['#studyMin', '#fast'].forEach((id) => $(id).addEventListener('change', renderTimer));
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && timer.phase !== 'idle') keepAwake(true); });
     if (inFrame) $('#frameNote').hidden = false;
+    $('#btnPad').addEventListener('click', () => setPad(true));
+    $('#padOff').addEventListener('click', () => setPad(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && padOn) setPad(false); });
     if (!navigator.bluetooth) $('#btnBle').title = 'Cần Chrome trên laptop hoặc Android';
     if (!navigator.serial) $('#btnUsb').title = 'Cần Chrome hoặc Edge trên máy tính';
   }
